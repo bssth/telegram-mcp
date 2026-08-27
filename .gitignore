@@ -1,0 +1,20 @@
+# Секреты и локальное состояние — никогда в git
+.env
+*.session
+*.session-journal
+session.enc
+enc.key
+downloads/
+.telegram-mcp/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

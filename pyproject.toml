@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "telegram-mcp"
+version = "0.1.0"
+description = "Локальный MCP-сервер для Telegram userbot (Telethon)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Borys Stelmakh" }]
+keywords = ["mcp", "telegram", "telethon", "userbot", "llm", "agent"]
+
+dependencies = [
+    "telethon==1.38.1",
+    "mcp>=1.2.0",
+    "cryptography>=43",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# Ускорение шифрования MTProto (ощутимо быстрее на медиа).
+speed = ["cryptg>=0.4"]
+# ASCII-QR в терминале для входа по QR-коду.
+qr = ["qrcode>=7.4"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+telegram-mcp = "telegram_mcp.__main__:main"
+telegram-mcp-login = "telegram_mcp.login:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/telegram_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
